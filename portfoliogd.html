@@ -1,0 +1,1060 @@
+Ниже готовый одностраничный HTML-файл. Сохраните его под названием `portfolio-ai.html` и откройте в браузере.
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Портфолио AI-навыков Гылыковой Дугбэмы Энгельсовны"
+    >
+
+    <title>Портфолио AI-навыков</title>
+
+    <style>
+        :root {
+            --background: #07111f;
+            --background-light: #0d1b2e;
+            --card: rgba(18, 32, 53, 0.78);
+            --card-hover: rgba(24, 43, 70, 0.94);
+            --text-main: #f4f7fb;
+            --text-secondary: #b8c5d8;
+            --accent-blue: #4f8cff;
+            --accent-cyan: #48d8e8;
+            --accent-violet: #9c6cff;
+            --accent-pink: #f07bd5;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+            --radius-large: 30px;
+            --radius-medium: 20px;
+            --radius-small: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+            color: var(--text-main);
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(79, 140, 255, 0.2),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(156, 108, 255, 0.2),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 50% 90%,
+                    rgba(72, 216, 232, 0.12),
+                    transparent 35%
+                ),
+                var(--background);
+            line-height: 1.65;
+        }
+
+        body::before {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            content: "";
+            opacity: 0.32;
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px
+                );
+            background-size: 42px 42px;
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 90%
+            );
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-shell {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            min-height: 92vh;
+            align-items: center;
+            padding: 70px 0 50px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 72px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-large);
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.08),
+                    rgba(255, 255, 255, 0.025)
+                );
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+        .hero-content::before {
+            position: absolute;
+            top: -160px;
+            right: -100px;
+            width: 440px;
+            height: 440px;
+            content: "";
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(79, 140, 255, 0.35),
+                    transparent 68%
+                );
+        }
+
+        .hero-content::after {
+            position: absolute;
+            bottom: -220px;
+            left: -120px;
+            width: 500px;
+            height: 500px;
+            content: "";
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(240, 123, 213, 0.17),
+                    transparent 68%
+                );
+        }
+
+        .eyebrow {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding: 9px 15px;
+            border: 1px solid rgba(72, 216, 232, 0.25);
+            border-radius: 999px;
+            color: #bff8ff;
+            background: rgba(72, 216, 232, 0.08);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 18px var(--accent-cyan);
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+            margin-bottom: 22px;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 0.94;
+            letter-spacing: -0.055em;
+        }
+
+        .gradient-text {
+            display: inline-block;
+            color: transparent;
+            background:
+                linear-gradient(
+                    100deg,
+                    #ffffff 0%,
+                    #94e9ff 25%,
+                    #7d8cff 52%,
+                    #c678f2 76%,
+                    #ffffff 100%
+                );
+            background-size: 220% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 7s linear infinite;
+            filter: drop-shadow(
+                0 12px 28px rgba(79, 140, 255, 0.18)
+            );
+        }
+
+        .transparent-word {
+            display: block;
+            color: rgba(255, 255, 255, 0.03);
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
+            text-shadow:
+                0 0 38px rgba(79, 140, 255, 0.18);
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 220% center;
+            }
+        }
+
+        .hero-name {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin-bottom: 22px;
+            color: var(--text-main);
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            font-weight: 650;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-description {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            color: var(--text-secondary);
+            font-size: 1.08rem;
+        }
+
+        .hero-actions {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 36px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            font-weight: 750;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease,
+                background-color 0.25s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .button-primary {
+            color: #07111f;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--accent-cyan),
+                    #90f3ff
+                );
+            box-shadow:
+                0 14px 35px rgba(72, 216, 232, 0.22);
+        }
+
+        .button-primary:hover {
+            box-shadow:
+                0 18px 42px rgba(72, 216, 232, 0.35);
+        }
+
+        .button-secondary {
+            border-color: var(--border);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .button-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .section {
+            padding: 56px 0;
+        }
+
+        .section-heading {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: end;
+            margin-bottom: 30px;
+        }
+
+        .section-number {
+            margin-bottom: 10px;
+            color: var(--accent-cyan);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            max-width: 760px;
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+        }
+
+        .section-line {
+            width: 110px;
+            height: 3px;
+            margin-bottom: 12px;
+            border-radius: 999px;
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--accent-blue),
+                    var(--accent-cyan)
+                );
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            position: relative;
+            min-height: 260px;
+            padding: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-medium);
+            background: var(--card);
+            box-shadow:
+                0 16px 40px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition:
+                transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                border-color 0.35s ease,
+                background-color 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .skill-card::after {
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 150px;
+            height: 150px;
+            content: "";
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(79, 140, 255, 0.2),
+                    transparent 70%
+                );
+            transition: transform 0.35s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(72, 216, 232, 0.34);
+            background: var(--card-hover);
+            box-shadow:
+                0 28px 65px rgba(0, 0, 0, 0.3),
+                0 0 35px rgba(79, 140, 255, 0.08);
+        }
+
+        .skill-card:hover::after {
+            transform: scale(1.4);
+        }
+
+        .skill-icon {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 24px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79, 140, 255, 0.22),
+                    rgba(72, 216, 232, 0.12)
+                );
+            font-size: 1.3rem;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.18rem;
+            line-height: 1.35;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 0.97rem;
+        }
+
+        .case-study {
+            position: relative;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 34px;
+            align-items: center;
+            padding: 44px;
+            overflow: hidden;
+            border: 1px solid rgba(156, 108, 255, 0.3);
+            border-radius: var(--radius-large);
+            background:
+                linear-gradient(
+                    130deg,
+                    rgba(79, 140, 255, 0.12),
+                    rgba(156, 108, 255, 0.12) 55%,
+                    rgba(240, 123, 213, 0.07)
+                );
+            box-shadow:
+                0 26px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .case-study::before {
+            position: absolute;
+            right: -80px;
+            bottom: -180px;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(156, 108, 255, 0.26),
+                    transparent 68%
+                );
+        }
+
+        .case-label {
+            display: inline-flex;
+            margin-bottom: 18px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            color: #e1d4ff;
+            background: rgba(156, 108, 255, 0.16);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .case-study h3 {
+            margin-bottom: 16px;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+        }
+
+        .case-summary {
+            color: var(--text-secondary);
+            font-size: 1.03rem;
+        }
+
+        .case-details {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            gap: 14px;
+        }
+
+        .case-detail {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 14px;
+            align-items: start;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            background: rgba(7, 17, 31, 0.36);
+        }
+
+        .case-detail-number {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border-radius: 12px;
+            color: #0a1322;
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--accent-cyan),
+                    #b5f8ff
+                );
+            font-weight: 900;
+        }
+
+        .case-detail h4 {
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .case-detail p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .tools-panel {
+            padding: 36px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-large);
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .tools-title {
+            margin-bottom: 10px;
+            font-size: 1.35rem;
+        }
+
+        .tools-description {
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tool-tag {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 999px;
+            color: #dfe8f5;
+            background: rgba(255, 255, 255, 0.045);
+            font-size: 0.91rem;
+            font-weight: 650;
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background-color 0.25s ease;
+        }
+
+        .tool-tag:hover {
+            transform: translateY(-3px);
+            border-color: rgba(72, 216, 232, 0.36);
+            background: rgba(72, 216, 232, 0.09);
+        }
+
+        .tool-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(72, 216, 232, 0.75);
+        }
+
+        .footer {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .footer-box {
+            padding: 34px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-name {
+            margin-bottom: 7px;
+            font-size: 1.05rem;
+            font-weight: 750;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition:
+                opacity 0.75s ease,
+                transform 0.75s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                min-height: auto;
+                padding-top: 30px;
+            }
+
+            .hero-content {
+                padding: 48px 36px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-card {
+                min-height: auto;
+            }
+
+            .case-study {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                grid-template-columns: 1fr;
+            }
+
+            .section-line {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-shell {
+                width: min(100% - 24px, 1180px);
+            }
+
+            .hero {
+                padding-top: 14px;
+            }
+
+            .hero-content {
+                padding: 36px 22px;
+                border-radius: 22px;
+            }
+
+            .hero-title {
+                font-size: clamp(2.7rem, 16vw, 4.2rem);
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .section {
+                padding: 38px 0;
+            }
+
+            .skill-card {
+                padding: 22px;
+            }
+
+            .case-study {
+                gap: 26px;
+                padding: 26px 20px;
+                border-radius: 22px;
+            }
+
+            .case-detail {
+                grid-template-columns: 38px 1fr;
+                padding: 15px;
+            }
+
+            .case-detail-number {
+                width: 38px;
+                height: 38px;
+            }
+
+            .tools-panel {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+
+            .tool-tag {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="hero">
+            <div class="page-shell">
+                <div class="hero-content reveal">
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        AI Portfolio 2026
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Портфолио</span>
+                        <span class="transparent-word">AI-навыков</span>
+                    </h1>
+
+                    <p class="hero-name">
+                        Гылыкова Дугбэма Энгельсовна
+                    </p>
+
+                    <p class="hero-description">
+                        Практическое применение искусственного интеллекта
+                        для повышения личной эффективности, автоматизации
+                        рабочих процессов и решения прикладных бизнес-задач.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a
+                            class="button button-primary"
+                            href="#skills"
+                        >
+                            Смотреть навыки
+                            <span aria-hidden="true">↓</span>
+                        </a>
+
+                        <a
+                            class="button button-secondary"
+                            href="#case"
+                        >
+                            Практический кейс
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="skills"
+            class="section"
+        >
+            <div class="page-shell">
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="section-number">
+                            Раздел 01
+                        </p>
+
+                        <h2 class="section-title">
+                            Ключевые AI-навыки и практическое применение
+                        </h2>
+                    </div>
+
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card reveal">
+                        <div
+                            class="skill-icon"
+                            aria-hidden="true"
+                        >
+                            AI
+                        </div>
+
+                        <h3>
+                            Понимание технологий
+                        </h3>
+
+                        <p>
+                            Различаю искусственный интеллект, нейросети
+                            и ChatGPT. Умею объяснять различия простым
+                            и понятным языком без сложных технических
+                            терминов.
+                        </p>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div
+                            class="skill-icon"
+                            aria-hidden="true"
+                        >
+                            ⚡
+                        </div>
+
+                        <h3>
+                            Быстрый поиск информации
+                        </h3>
+
+                        <p>
+                            Использую AI-ассистентов вместо длительного
+                            ручного поиска. Формулирую запросы, уточняю
+                            ответы и проверяю полученную информацию.
+                        </p>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div
+                            class="skill-icon"
+                            aria-hidden="true"
+                        >
+                            ↗
+                        </div>
+
+                        <h3>
+                            Личная эффективность
+                        </h3>
+
+                        <p>
+                            Применяю нейросети для составления меню,
+                            подбора тренировок, изучения иностранных
+                            языков, планирования и организации задач.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="case"
+            class="section"
+        >
+            <div class="page-shell">
+                <div class="case-study reveal">
+                    <div>
+                        <span class="case-label">
+                            Практический кейс
+                        </span>
+
+                        <h3>
+                            Автоматизация обработки банковских выписок
+                        </h3>
+
+                        <p class="case-summary">
+                            Оптимизировала рутинные задачи финансового
+                            отдела, применив ChatGPT для обработки,
+                            структурирования и предварительного анализа
+                            данных банковских выписок.
+                        </p>
+                    </div>
+
+                    <div class="case-details">
+                        <div class="case-detail">
+                            <div class="case-detail-number">
+                                01
+                            </div>
+
+                            <div>
+                                <h4>Исходная задача</h4>
+
+                                <p>
+                                    Сократить время на ручную обработку
+                                    большого количества финансовых операций.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="case-detail">
+                            <div class="case-detail-number">
+                                02
+                            </div>
+
+                            <div>
+                                <h4>Применённое решение</h4>
+
+                                <p>
+                                    Использование ChatGPT для классификации
+                                    операций, поиска закономерностей
+                                    и подготовки структурированных данных.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="case-detail">
+                            <div class="case-detail-number">
+                                03
+                            </div>
+
+                            <div>
+                                <h4>Практический результат</h4>
+
+                                <p>
+                                    Снижение объёма ручной работы и ускорение
+                                    подготовки информации для дальнейшего
+                                    финансового анализа.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="page-shell">
+                <div class="tools-panel reveal">
+                    <h2 class="tools-title">
+                        Инструменты и направления работы
+                    </h2>
+
+                    <p class="tools-description">
+                        Технологии и практические задачи, которые входят
+                        в текущий набор AI-компетенций.
+                    </p>
+
+                    <div class="tools-grid">
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            ChatGPT
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Промпт-инжиниринг
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Финансовый анализ
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Обработка данных
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Автоматизация рутины
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Поиск информации
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Обучение с AI
+                        </span>
+
+                        <span class="tool-tag">
+                            <span class="tool-dot"></span>
+                            Личная эффективность
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="page-shell">
+            <div class="footer-box">
+                <p class="footer-name">
+                    Гылыкова Дугбэма Энгельсовна
+                </p>
+
+                <p class="footer-text">
+                    Портфолио практических AI-навыков
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const animatedElements =
+                document.querySelectorAll(".reveal");
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -40px 0px"
+                }
+            );
+
+            animatedElements.forEach((element, index) => {
+                element.style.transitionDelay =
+                    `${Math.min(index * 70, 280)}ms`;
+
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
+```
